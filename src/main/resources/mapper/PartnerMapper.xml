@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.PartnerMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.Partner">
+        <id column="partner_id" jdbcType="VARCHAR" property="partnerId"/>
+        <result column="pname" jdbcType="VARCHAR" property="pname"/>
+        <result column="pphone" jdbcType="VARCHAR" property="pphone"/>
+        <result column="sid" jdbcType="VARCHAR" property="sid"/>
+        <result column="onduty" jdbcType="VARCHAR" property="onduty"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    partner_id, pname, pphone, sid, onduty
+  </sql>
+    <select id="selectByShopId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from partner
+        where sid = #{sid,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from partner
+    where partner_id = #{partnerId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.Partner">
+    insert into partner (partner_id, pname, pphone, 
+      sid, onduty)
+    values (#{partnerId,jdbcType=VARCHAR}, #{pname,jdbcType=VARCHAR}, #{pphone,jdbcType=VARCHAR}, 
+      #{sid,jdbcType=VARCHAR}, #{onduty,jdbcType=VARCHAR})
+  </insert>
+
+    <update id="updateByPrimaryKey" parameterType="com.our.god.model.Partner">
+        update partner
+        <set>
+            <if test="pname != null">
+                pname = #{pname,jdbcType=VARCHAR},
+            </if>
+            <if test="pphone != null">
+                pphone = #{pphone,jdbcType=VARCHAR},
+            </if>
+            <if test="onduty != null">
+                onduty = #{onduty,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where partner_id = #{partnerId,jdbcType=VARCHAR}
+    </update>
+
+</mapper>

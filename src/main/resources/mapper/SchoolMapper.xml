@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.SchoolMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.School">
+        <id column="school_id" jdbcType="VARCHAR" property="schoolId"/>
+        <result column="sname" jdbcType="VARCHAR" property="sname"/>
+        <result column="sid" jdbcType="VARCHAR" property="sid"/>
+    </resultMap>
+
+    <resultMap id="listMap" type="com.our.god.model.SchoolAndRoom">
+        <id column="school_id" jdbcType="VARCHAR" property="schoolId"/>
+        <result column="sname" jdbcType="VARCHAR" property="sname"/>
+        <result column="sid" jdbcType="VARCHAR" property="sid"/>
+        <collection property="roomList" ofType="com.our.god.model.Room">
+            <id column="room_id" jdbcType="VARCHAR" property="roomId"/>
+            <result column="rname" jdbcType="VARCHAR" property="rname"/>
+            <result column="school" jdbcType="VARCHAR" property="school"/>
+        </collection>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+    school_id, sname, sid
+  </sql>
+    <delete id="delete" parameterType="java.lang.String">
+    delete from school
+    where school_id = #{schoolId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.School">
+    insert into school (school_id, sname, sid
+      )
+    values (#{schoolId,jdbcType=VARCHAR}, #{sname,jdbcType=VARCHAR}, #{sid,jdbcType=VARCHAR}
+      )
+  </insert>
+    <update id="update" parameterType="com.our.god.model.School">
+    update school
+    set sname = #{sname,jdbcType=VARCHAR}
+    where school_id = #{schoolId,jdbcType=VARCHAR}
+  </update>
+
+    <select id="selectByShopId" parameterType="java.lang.String" resultType="com.our.god.model.School">
+      SELECT  *FROM shops WHERE sid = #{sid,jdbcType=VARCHAR};
+    </select>
+
+    <select id="select" resultType="com.our.god.model.School">
+        SELECT  *FROM shops ;
+    </select>
+
+    <select id="selectList" resultMap="listMap">
+        SELECT * FROM school s
+        JOIN room r ON s.school_id=r.school;
+    </select>
+</mapper>

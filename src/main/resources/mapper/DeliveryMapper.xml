@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.DeliveryMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.Delivery">
+        <id column="delivery_id" jdbcType="VARCHAR" property="deliveryId"/>
+        <result column="dname" jdbcType="VARCHAR" property="dname"/>
+        <result column="dphone" jdbcType="VARCHAR" property="dphone"/>
+        <result column="droom" jdbcType="VARCHAR" property="droom"/>
+        <result column="dimage" jdbcType="VARCHAR" property="dimage"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    delivery_id, dname, dphone, droom, dimage
+  </sql>
+    <select id="selectByRoom" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from delivery
+        where droom = #{droom,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from delivery
+    where delivery_id = #{deliveryId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.Delivery">
+    insert into delivery (delivery_id, dname, dphone, 
+      droom,dimage)
+    values (#{deliveryId,jdbcType=VARCHAR}, #{dname,jdbcType=VARCHAR}, #{dphone,jdbcType=INTEGER}, 
+      #{droom,jdbcType=VARCHAR}, #{dimage,jdbcType=VARCHAR})
+  </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.our.god.model.Delivery">
+        update delivery
+        <set>
+            <if test="dname != null">
+                dname = #{dname,jdbcType=VARCHAR},
+            </if>
+            <if test="dphone != null">
+                dphone = #{dphone,jdbcType=INTEGER},
+            </if>
+            <if test="droom != null">
+                droom = #{droom,jdbcType=VARCHAR},
+            </if>
+            <if test="dimage != null">
+                dimage = #{dimage,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where delivery_id = #{deliveryId,jdbcType=VARCHAR}
+    </update>
+</mapper>

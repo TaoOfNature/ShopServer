@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.AddressMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.Address">
+        <id column="addr_id" jdbcType="VARCHAR" property="addrId"/>
+        <result column="room" jdbcType="VARCHAR" property="room"/>
+        <result column="detials" jdbcType="VARCHAR" property="detials"/>
+        <result column="isdefault" jdbcType="VARCHAR" property="isdefault"/>
+        <result column="uid" jdbcType="VARCHAR" property="uid"/>
+        <result column="name" jdbcType="VARCHAR" property="pname"/>
+        <result column="phone" jdbcType="VARCHAR" property="pphone"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    addr_id, room, detials, isdefault, uid, name, phone
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from address
+        where addr_id = #{addrId,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from address
+    where addr_id = #{addrId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.Address">
+    insert into address (addr_id, room, detials, 
+      isdefault, uid,name,phone)
+    values (#{addrId,jdbcType=VARCHAR}, #{room,jdbcType=VARCHAR}, #{detials,jdbcType=VARCHAR}, 
+      #{isdefault,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR},#{pname,jdbcType=VARCHAR}, #{pphone,jdbcType=VARCHAR})
+  </insert>
+    <insert id="insertSelective" parameterType="com.our.god.model.Address">
+        insert into address
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="addrId != null">
+                addr_id,
+            </if>
+            <if test="room != null">
+                room,
+            </if>
+            <if test="detials != null">
+                detials,
+            </if>
+            <if test="isdefault != null">
+                isdefault,
+            </if>
+            <if test="uid != null">
+                uid,
+            </if>
+            <if test="pname != null">
+                name,
+            </if>
+            <if test="pphone != null">
+                phone,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="addrId != null">
+                #{addrId,jdbcType=VARCHAR},
+            </if>
+            <if test="room != null">
+                #{room,jdbcType=VARCHAR},
+            </if>
+            <if test="detials != null">
+                #{detials,jdbcType=VARCHAR},
+            </if>
+            <if test="isdefault != null">
+                #{isdefault,jdbcType=VARCHAR},
+            </if>
+            <if test="uid != null">
+                #{uid,jdbcType=VARCHAR},
+            </if>
+            <if test="pname != null">
+                #{pname,jdbcType=VARCHAR},
+            </if>
+            <if test="pphone != null">
+                #{pphone,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.our.god.model.Address">
+        update address
+        <set>
+            <if test="room != null">
+                room = #{room,jdbcType=VARCHAR},
+            </if>
+            <if test="detials != null">
+                detials = #{detials,jdbcType=VARCHAR},
+            </if>
+            <if test="isdefault != null">
+                isdefault = #{isdefault,jdbcType=VARCHAR},
+            </if>
+            <if test="pname != null">
+                name = #{pname,jdbcType=VARCHAR},
+            </if>
+            <if test="pphone != null">
+                phone = #{pphone,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where addr_id = #{addrId,jdbcType=VARCHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.our.god.model.Address">
+    update address
+    set room = #{room,jdbcType=VARCHAR},
+      detials = #{detials,jdbcType=VARCHAR},
+      isdefault = #{isdefault,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR}
+      name = #{pname,jdbcType=VARCHAR}
+      phone = #{pphone,jdbcType=VARCHAR}
+    where addr_id = #{addrId,jdbcType=VARCHAR}
+  </update>
+    <select id="selectByUid" parameterType="java.lang.String" resultType="java.util.HashMap">
+        SELECT addr.addr_id,addr.name,addr.room,addr.phone,sc.sname,r.rname,addr.detials,addr.isdefault FROM address addr
+         JOIN room r ON addr.room=r.room_id
+         JOIN school sc ON r.school=sc.school_id
+         WHERE addr.uid=#{uid,jdbcType=VARCHAR} ORDER BY isdefault DESC ;
+    </select>
+
+    <select id="selectByUidList" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM address WHERE uid=#{uid,jdbcType=VARCHAR};
+    </select>
+
+
+    <update id="setDefaultAddress" parameterType="java.util.List">
+        <foreach item="item" index="index" collection="list"
+                 separator=";">
+            UPDATE address set isdefault= #{item.isdefault,jdbcType=VARCHAR} WHERE addr_id =
+            #{item.addrId,jdbcType=VARCHAR}
+        </foreach>
+    </update>
+
+    <select id="selectDefaultAddress" parameterType="java.lang.String" resultType="java.util.HashMap">
+        SELECT addr.addr_id,addr.name,addr.phone,sc.sname,r.rname,addr.detials
+        FROM address addr
+         JOIN room r ON addr.room=r.room_id
+         JOIN school sc ON r.school=sc.school_id
+         WHERE addr.uid=#{uid,jdbcType=VARCHAR} AND addr.isdefault="1";
+    </select>
+
+</mapper>

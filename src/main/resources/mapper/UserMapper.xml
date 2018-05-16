@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.UserMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.User">
+        <id column="user_id" jdbcType="VARCHAR" property="userId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="phone" jdbcType="VARCHAR" property="phone"/>
+        <result column="wechat" jdbcType="VARCHAR" property="wechat"/>
+        <result column="alipay" jdbcType="VARCHAR" property="alipay"/>
+        <result column="isfirst" jdbcType="VARCHAR" property="isfirst"/>
+        <result column="pwd" jdbcType="VARCHAR" property="pwd"/>
+        <result column="head" jdbcType="VARCHAR" property="head"/>
+        <result column="token" jdbcType="VARCHAR" property="token"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    user_id, name, phone, wechat, alipay, isfirst, pwd, head,token
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user
+        where user_id = #{userId,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from user
+    where user_id = #{userId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.User">
+    insert into user (user_id, name, phone, 
+      wechat, alipay, isfirst, 
+      pwd, head,token)
+    values (#{userId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{phone,jdbcType=VARCHAR}, 
+      #{wechat,jdbcType=VARCHAR}, #{alipay,jdbcType=VARCHAR}, #{isfirst,jdbcType=VARCHAR}, 
+      #{pwd,jdbcType=VARCHAR}, #{head,jdbcType=VARCHAR}, #{token,jdbcType=VARCHAR})
+  </insert>
+    <insert id="insertSelective" parameterType="com.our.god.model.User">
+        insert into user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                user_id,
+            </if>
+            <if test="name != null">
+                name,
+            </if>
+            <if test="phone != null">
+                phone,
+            </if>
+            <if test="wechat != null">
+                wechat,
+            </if>
+            <if test="alipay != null">
+                alipay,
+            </if>
+            <if test="isfirst != null">
+                isfirst,
+            </if>
+            <if test="pwd != null">
+                pwd,
+            </if>
+            <if test="head != null">
+                head,
+            </if>
+            <if test="token != null">
+                token,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                #{userId,jdbcType=VARCHAR},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="phone != null">
+                #{phone,jdbcType=VARCHAR},
+            </if>
+            <if test="wechat != null">
+                #{wechat,jdbcType=VARCHAR},
+            </if>
+            <if test="alipay != null">
+                #{alipay,jdbcType=VARCHAR},
+            </if>
+            <if test="isfirst != null">
+                #{isfirst,jdbcType=VARCHAR},
+            </if>
+            <if test="pwd != null">
+                #{pwd,jdbcType=VARCHAR},
+            </if>
+            <if test="head != null">
+                #{head,jdbcType=VARCHAR},
+            </if>
+            <if test="token != null">
+                #{token,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.our.god.model.User">
+        update user
+        <set>
+            <if test="name != null">
+                name = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="phone != null">
+                phone = #{phone,jdbcType=VARCHAR},
+            </if>
+            <if test="wechat != null">
+                wechat = #{wechat,jdbcType=VARCHAR},
+            </if>
+            <if test="alipay != null">
+                alipay = #{alipay,jdbcType=VARCHAR},
+            </if>
+            <if test="isfirst != null">
+                isfirst = #{isfirst,jdbcType=VARCHAR},
+            </if>
+            <if test="pwd != null">
+                pwd = #{pwd,jdbcType=VARCHAR},
+            </if>
+            <if test="head != null">
+                head = #{head,jdbcType=VARCHAR},
+            </if>
+            <if test="token != null">
+                token = #{token,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where user_id = #{userId,jdbcType=VARCHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.our.god.model.User">
+    update user
+    set name = #{name,jdbcType=VARCHAR},
+      phone = #{phone,jdbcType=VARCHAR},
+      wechat = #{wechat,jdbcType=VARCHAR},
+      alipay = #{alipay,jdbcType=VARCHAR},
+      isfirst = #{isfirst,jdbcType=VARCHAR},
+      pwd = #{pwd,jdbcType=VARCHAR},
+      head = #{head,jdbcType=VARCHAR},
+      token = #{token,jdbcType=VARCHAR}
+    where user_id = #{userId,jdbcType=VARCHAR}
+  </update>
+
+    <select id="selectByPhone" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * from user WHERE phone=#{phone,jdbcType=VARCHAR};
+    </select>
+    <select id="isFirstRegister" parameterType="java.lang.String" resultType="int">
+        select COUNT(phone) p from user where phone=#{phone,jdbcType=VARCHAR};
+    </select>
+
+    <update id="changePassword" parameterType="map">
+        UPDATE user SET pwd = #{pwd,jdbcType=VARCHAR} WHERE phone = #{phone,jdbcType=VARCHAR};
+    </update>
+
+    <update id="updateToken" parameterType="map">
+        UPDATE user SET token = #{token,jdbcType=VARCHAR} WHERE user_id = #{userId,jdbcType=VARCHAR};
+    </update>
+
+    <select id="selectByUserId" parameterType="string" resultType="map">
+        SELECT  name, phone, wechat, alipay, head FROM user WHERE user_id = #{userId,jdbcType=VARCHAR};
+    </select>
+
+    <select id="selectToken" parameterType="string" resultType="string">
+        SELECT token FROM user WHERE user_id = #{userId,jdbcType=VARCHAR};
+    </select>
+
+</mapper>

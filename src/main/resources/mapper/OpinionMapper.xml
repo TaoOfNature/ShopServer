@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.OpinionMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.Opinion">
+        <id column="opinion_id" jdbcType="VARCHAR" property="opinionId"/>
+        <result column="opinion" jdbcType="VARCHAR" property="opinion"/>
+        <result column="ophone" jdbcType="VARCHAR" property="ophone"/>
+        <result column="oname" jdbcType="VARCHAR" property="oname"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    opinion_id, opinion, ophone, oname
+  </sql>
+    <insert id="insertSelective" parameterType="com.our.god.model.Opinion">
+        insert into opinion
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="opinionId != null">
+                opinion_id,
+            </if>
+            <if test="opinion != null">
+                opinion,
+            </if>
+            <if test="ophone != null">
+                ophone,
+            </if>
+            <if test="oname != null">
+                oname,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="opinionId != null">
+                #{opinionId,jdbcType=VARCHAR},
+            </if>
+            <if test="opinion != null">
+                #{opinion,jdbcType=VARCHAR},
+            </if>
+            <if test="ophone != null">
+                #{ophone,jdbcType=VARCHAR},
+            </if>
+            <if test="oname != null">
+                #{oname,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <select id="select" resultType="com.our.god.model.Opinion">
+    SELECT * FROM opinion ORDER BY otime DESC ;
+    </select>
+</mapper>

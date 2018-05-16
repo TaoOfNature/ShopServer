@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.OrdersGoodsMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.OrdersGoods">
+        <id column="ogid" jdbcType="VARCHAR" property="ogid"/>
+        <result column="gid" jdbcType="VARCHAR" property="gid"/>
+        <result column="oid" jdbcType="VARCHAR" property="oid"/>
+        <result column="ogamount" jdbcType="INTEGER" property="ogamount"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    ogid, gid, oid, ogamount
+  </sql>
+    <select id="selectByoId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from ordersgoods
+        where oid = #{oid,jdbcType=VARCHAR}
+    </select>
+
+    <insert id="insert" parameterType="com.our.god.model.OrdersGoods">
+        insert into ordersgoods (ogid, gid, oid,ogamount)
+        values
+            (#{ogid,jdbcType=VARCHAR}, #{gid,jdbcType=VARCHAR}, #{oid,jdbcType=VARCHAR},
+            #{ogamount,jdbcType=INTEGER})
+    </insert>
+
+    <insert id="insertList">
+        insert into ordersgoods (ogid, gid, oid,ogamount)
+        values
+        <foreach collection="list" item="og" separator=",">
+            (#{og.ogid,jdbcType=VARCHAR}, #{og.gid,jdbcType=VARCHAR}, #{og.oid,jdbcType=VARCHAR},
+            #{og.ogamount,jdbcType=INTEGER})
+        </foreach>
+    </insert>
+
+</mapper>

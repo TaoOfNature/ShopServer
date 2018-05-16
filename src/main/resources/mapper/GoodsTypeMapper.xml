@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.our.god.dao.GoodsTypeMapper">
+    <resultMap id="BaseResultMap" type="com.our.god.model.GoodsType">
+        <id column="type_id" jdbcType="VARCHAR" property="typeId"/>
+        <result column="tname" jdbcType="VARCHAR" property="tname"/>
+    </resultMap>
+
+    <resultMap id="GoodsResultMap" type="com.our.god.model.GoodsTypeGoods">
+        <id column="type_id" jdbcType="VARCHAR" property="typeId"/>
+        <result column="tname" jdbcType="VARCHAR" property="tname"/>
+        <collection property="goods" ofType="com.our.god.model.Goods">
+            <id column="goods_id" jdbcType="VARCHAR" property="goodsId"/>
+            <result column="gname" jdbcType="VARCHAR" property="gname"/>
+            <result column="price" jdbcType="REAL" property="price"/>
+            <result column="description" jdbcType="VARCHAR" property="description"/>
+            <result column="gimage" jdbcType="VARCHAR" property="gimage"/>
+            <result column="sales" jdbcType="INTEGER" property="sales"/>
+            <result column="tid" jdbcType="VARCHAR" property="tid"/>
+        </collection>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+    type_id, tname
+  </sql>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from goodstype
+    where type_id = #{typeId,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.our.god.model.GoodsType">
+    insert into goodstype (type_id, tname)
+    values (#{typeId,jdbcType=VARCHAR}, #{tname,jdbcType=VARCHAR})
+  </insert>
+
+
+    <update id="updateByPrimaryKey" parameterType="com.our.god.model.GoodsType">
+    update goodstype
+    set tname = #{tname,jdbcType=VARCHAR}
+    where type_id = #{typeId,jdbcType=VARCHAR}
+  </update>
+
+    <select id="select" resultMap="BaseResultMap">
+        SELECT * from goodstype ;
+    </select>
+
+    <select id="selectList" resultMap="GoodsResultMap">
+        SELECT * from goodstype gt JOIN goods  g ON gt.type_id = g.tid;
+    </select>
+</mapper>
